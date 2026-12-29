@@ -1,0 +1,133 @@
+html, body {
+  margin: 0;
+  background: #fff;
+  color: #161616;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+h1, h2, h3, h4, p {
+  font-weight: 400;
+}
+
+h1 { font-size: 1.6rem; margin: 0; }
+h2 { font-size: 1.15rem; margin: 0 0 0.8rem; }
+h3 { font-size: 1rem; margin: 1.2rem 0 0.3rem; }
+h4 { font-size: 1rem; margin: 0.8rem 0 0.2rem; }
+
+a { color: #161616; }
+
+button, input, textarea {
+  font: inherit;
+  color: #161616;
+  background: #fff;
+  border: 1px solid #161616;
+  border-radius: 0;
+}
+
+button {
+  background: #161616;
+  color: #fff;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #fff;
+  color: #161616;
+  cursor: default;
+}
+
+textarea {
+  font-family: Consolas, "Courier New", monospace;
+  width: 100%;
+  min-height: 18rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d8d8d8;
+  border-radius: 0;
+  padding: 0.3rem;
+}
+
+.moldura {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid #d8d8d8;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.olho { margin: 0.2rem 0 0; }
+
+.colunas {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+label { display: block; margin: 0.4rem 0; }
+.bloco { margin-top: 0.6rem; }
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: end;
+  margin-top: 0.6rem;
+}
+
+.nota { margin: 0.8rem 0; }
+
+#projetos {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+#projetos button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  color: #161616;
+  border: 0;
+  border-bottom: 1px solid #d8d8d8;
+  border-radius: 0;
+  padding: 0.45rem 0;
+}
+
+#projetos button.aberto { font-weight: 600; }
+
+#projetos .estado { display: block; }
+
+.pose {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.95rem;
+  margin: 0.1rem 0;
+}
+
+.erro, .aviso, .pose, #sujo, #estado-acao, #criar-erro {
+  margin: 0.15rem 0;
+}
+
+@media (max-width: 800px) {
+  .colunas { grid-template-columns: 1fr; }
+}

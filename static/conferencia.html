@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="pv-token" content="__PV_TOKEN__">
+<title>PapelVivo — Conferência</title>
+<link rel="stylesheet" href="/static/conferencia.css">
+</head>
+<body>
+<div class="moldura">
+  <header>
+    <div>
+      <h1>PapelVivo</h1>
+      <p class="olho">Conferência do roteiro. Nada é enviado ao motor.</p>
+    </div>
+    <a href="/estudio">Estúdio antigo</a>
+  </header>
+  <div class="colunas">
+    <section>
+      <h2>Projetos</h2>
+      <form id="criar">
+        <label>Título
+          <input id="titulo" type="text" autocomplete="off">
+        </label>
+        <button type="submit">Criar projeto</button>
+        <p id="criar-erro"></p>
+      </form>
+      <ul id="projetos"></ul>
+    </section>
+    <section id="editor" hidden>
+      <h2 id="projeto-titulo"></h2>
+      <p id="projeto-estado"></p>
+      <label class="bloco">Roteiro
+        <textarea id="roteiro" spellcheck="false"></textarea>
+      </label>
+      <div class="acoes">
+        <label>Abrir um .md
+          <input id="arquivo" type="file" accept=".md,text/markdown,.txt">
+        </label>
+        <button type="button" id="conferir">Conferir</button>
+        <button type="button" id="guardar" disabled>Guardar plano</button>
+      </div>
+      <p class="nota">O plano é gravado neste passo. A fila de geração não entra aqui. Nada é enviado ao motor.</p>
+      <p id="sujo"></p>
+      <p id="estado-acao"></p>
+      <div id="resultado"></div>
+    </section>
+  </div>
+</div>
+<script src="/static/conferencia.js"></script>
+</body>
+</html>

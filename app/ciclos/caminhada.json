@@ -1,0 +1,13 @@
+{
+  "id": "caminhada",
+  "passos": [
+    {"passo": 1, "deslocamentos": ["perna_dir.quadril +10", "braco_esq.ombro +6"]},
+    {"passo": 2, "deslocamentos": ["perna_dir.joelho +12", "braco_dir.ombro +6"]},
+    {"passo": 3, "deslocamentos": ["perna_esq.quadril +10", "braco_esq.ombro -6"]},
+    {"passo": 4, "deslocamentos": ["perna_esq.joelho +12", "braco_dir.ombro -6"]},
+    {"passo": 5, "deslocamentos": ["perna_dir.quadril -8", "braco_esq.ombro +4"]},
+    {"passo": 6, "deslocamentos": ["perna_dir.joelho -10", "braco_dir.ombro +4"]},
+    {"passo": 7, "deslocamentos": ["perna_esq.quadril -8", "braco_esq.ombro -4"]},
+    {"passo": 8, "deslocamentos": ["perna_esq.joelho -10", "braco_dir.ombro -4"]}
+  ]
+}

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="pv-token" content="__PV_TOKEN__">
+<title>PapelVivo Studio</title>
+<link rel="icon" href="/static/favicon.png">
+<link rel="stylesheet" href="/static/style.css?v=6">
+</head>
+<body>
+<div class="conn-banner hidden" id="conn-banner">
+  Servidor do PapelVivo desconectado. Reabra pelo atalho PapelVivo na Área de Trabalho.
+</div>
+<div class="state-banner hidden" id="state-banner"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="/static/favicon.png" alt="PapelVivo">
+    <div>
+      <div class="name">PapelVivo <span class="badge-studio">STUDIO</span></div>
+      <div class="sub">Animação local em stop motion e cinema dark · 100% na sua GPU</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="engine" id="engine">
+      <span class="dot" id="engine-dot"></span>
+      <div>
+        <div class="et" id="engine-title">Motor</div>
+        <div class="es" id="engine-sub"></div>
+      </div>
+      <button class="ghost small hidden" id="engine-btn">Ligar motor</button>
+    </div>
+    <div class="toggles">
+      <button class="btn-amber small hidden" id="btn-animar-tudo" disabled data-precisa-dados title="Coloca todas as cenas pendentes de todas as histórias na fila">
+        Animar tudo (<span id="tudo-count">0</span>)
+      </button>
+      <button class="pill-btn" id="btn-modo-leve" disabled data-precisa-dados title="Reduz prioridade da GPU/CPU para você usar o PC livremente durante o render">
+        <span class="pdot"></span>
+        <span id="modo-leve-label">Modo Leve</span>
+      </button>
+      <button class="pill-btn" id="btn-pausar" disabled data-precisa-dados title="Pausa ou retoma a fila entre cenas">
+        <span id="pausar-label">Pausar fila</span>
+      </button>
+      <button class="pill-btn hidden" id="btn-arquivadas">
+        Fechadas (<span id="arquivadas-count">0</span>)
+      </button>
+    </div>
+    <button class="ghost" id="open-out">Abrir pasta de vídeos</button>
+  </div>
+</header>
+
+<div class="engine-error hidden" id="engine-error">
+  <div class="ee-title">O motor não ligou ou caiu</div>
+  <div class="ee-msg" id="engine-error-msg"></div>
+  <div class="ee-actions">
+    <button class="btn-amber" id="engine-retry">Tentar de novo</button>
+    <button class="ghost" id="engine-details-btn">Ver detalhes técnicos</button>
+  </div>
+  <pre class="ee-log hidden" id="engine-log"></pre>
+</div>
+
+<section class="shelf-wrap">
+  <div class="liblabel">
+    <span>BIBLIOTECA DE HISTÓRIAS</span>
+    <span class="lib-hint">Arraste um .zip aqui ou clique em + Nova história para subir</span>
+  </div>
+  <div class="stories" id="stories"></div>
+</section>
+
+<section class="review-bar hidden" id="review-bar">
+  <div class="rb-head">
+    <span class="rb-title">REVISÃO · <span id="review-count">0</span> aguardando sua decisão</span>
+    <span class="rb-hint">O vídeo só vai para a pasta de vídeos quando você aprovar</span>
+  </div>
+  <div class="rb-list" id="review-list"></div>
+</section>
+
+<div class="workspace">
+  <section class="board-col">
+    <div class="gridhead">
+      <div class="gh-left">
+        <div class="gh" id="grid-title">Cenas</div>
+        <div class="story-controls" id="story-controls">
+          <label class="ctrl-chip">
+            <span>Estilo</span>
+            <select id="sel-estilo"></select>
+          </label>
+          <label class="ctrl-chip">
+            <span>Receita</span>
+            <select id="sel-receita"></select>
+          </label>
+        </div>
+      </div>
+      <div class="gh-right">
+        <div class="filters" id="filters">
+          <button class="flt on" data-f="todas">Todas</button>
+          <button class="flt" data-f="faltam">Faltam</button>
+          <button class="flt" data-f="prontas">Prontas</button>
+          <button class="flt" data-f="erro">Erros</button>
+        </div>
+        <button class="btn-story" id="btn-animar-hist" disabled data-precisa-dados>Animar história</button>
+      </div>
+    </div>
+    <main class="grid" id="grid"></main>
+  </section>
+
+  <aside class="inspector" id="inspector">
+    <div class="insp-empty" id="insp-empty">Selecione uma cena na grade para inspecionar e animar.</div>
+    <div class="insp-body hidden" id="insp-body">
+      <div class="insp-head">
+        <div>
+          <div class="insp-num" id="insp-num">Cena 01</div>
+          <div class="insp-title" id="insp-title">Título</div>
+        </div>
+        <span class="st" id="insp-status"><i></i><span></span></span>
+      </div>
+
+      <div class="monitor" id="monitor">
+        <div class="mon-stage">
+          <img id="mon-img" alt="Prévia da cena">
+          <video id="mon-video" class="hidden" playsinline loop></video>
+          <div class="mon-live hidden" id="mon-live">
+            <span class="live-dot"></span> AO VIVO · <span id="mon-live-step">Preparando</span>
+          </div>
+          <div class="mon-ab-badge hidden" id="mon-ab-badge">ORIGINAL (A/B)</div>
+        </div>
+
+        <div class="player-bar hidden" id="player-bar">
+          <button class="pbtn" id="pl-play" title="Play / Pause (Espaço)">▶</button>
+          <button class="pbtn" id="pl-prev" title="Voltar 1 quadro">-1q</button>
+          <button class="pbtn" id="pl-next" title="Avançar 1 quadro">+1q</button>
+          <span class="pl-time" id="pl-time">0.0s</span>
+          <button class="pbtn ab" id="pl-ab" title="Comparar com a arte original">Comparar A/B</button>
+        </div>
+
+        <div class="render-panel hidden" id="render-panel">
+          <div class="rp-top">
+            <span id="rp-stage">Gerando</span>
+            <span id="rp-pct">0%</span>
+          </div>
+          <div class="rp-bar"><i id="rp-fill"></i></div>
+          <div class="rp-sub" id="rp-sub">Aguardando passo...</div>
+          <div class="rp-steps" id="rp-steps">
+            <span data-s="motor">Motor</span>
+            <span data-s="preparando">Imagem</span>
+            <span data-s="gerando">Difusão</span>
+            <span data-s="acabamento">Acabamento</span>
+            <span data-s="conferindo">Conferência</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="insp-error hidden" id="insp-error">
+        <div class="ie-msg" id="insp-error-msg"></div>
+        <button class="ghost small hidden" id="insp-tech-btn">Ver detalhe técnico</button>
+        <pre class="ee-log hidden" id="insp-tech-log"></pre>
+      </div>
+
+      <div class="cmd-box">
+        <div class="cmd-head">
+          <span>COMANDO DO ROTEIRO</span>
+          <button class="link-btn" id="btn-edit-cmd" disabled data-precisa-dados>Editar comando</button>
+        </div>
+        <div class="cmd-text" id="cmd-text"></div>
+        <div class="cmd-editor hidden" id="cmd-editor">
+          <label class="ed-label" for="ed-movimento">Comando na tela (português)</label>
+          <textarea class="ed-area" id="ed-movimento" rows="2"></textarea>
+          <label class="ed-label" for="ed-prompt">Texto enviado ao motor (inglês)</label>
+          <textarea class="ed-area" id="ed-prompt" rows="3"></textarea>
+          <div class="risk-box hidden" id="risk-box"></div>
+          <div class="ed-actions">
+            <button class="ghost small" id="ed-verify">Verificar comando</button>
+            <button class="ghost small" id="ed-cancel">Cancelar</button>
+            <button class="btn-amber small" id="ed-save">Salvar comando</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="insp-actions" id="insp-actions">
+        <button class="btn-animar full" id="btn-animar" disabled data-precisa-dados>ANIMAR CENA</button>
+        <button class="btn-cancel full hidden" id="btn-cancel">Parar geração</button>
+        <div class="insp-row hidden" id="insp-ready-row">
+          <button class="ghost small" id="btn-ajustar-toggle" disabled data-precisa-dados>Ajustar animação</button>
+          <button class="btn-danger small" id="btn-apagar-cena" disabled data-precisa-dados>× Apagar vídeo</button>
+        </div>
+      </div>
+
+      <div class="insp-review hidden" id="insp-review">
+        <div class="ir-title">Tentativa aguardando sua decisão</div>
+        <div class="ir-sub" id="ir-info"></div>
+        <div class="ir-frames" id="ir-frames"></div>
+        <div class="ir-actions">
+          <button class="btn-amber small" id="btn-aprovar">Aprovar e publicar</button>
+          <button class="ghost small" id="btn-nova-tentativa">Nova tentativa</button>
+          <button class="btn-danger small" id="btn-rejeitar">Rejeitar</button>
+        </div>
+      </div>
+
+      <div class="tent-box hidden" id="tent-box">
+        <div class="cmd-head"><span>TENTATIVAS DESTA CENA</span></div>
+        <div id="tent-list"></div>
+      </div>
+
+      <div class="adjust-card hidden" id="adjust-card">
+        <div class="adj-title">Ajustar só esta cena</div>
+        <div class="adj-sub">Escreva o que quer mudar. O app guarda a versão anterior e gera uma nova tomada.</div>
+        <div class="adj-chips" id="adj-chips">
+          <button type="button" class="chip" data-mod="mais_devagar">Mais devagar</button>
+          <button type="button" class="chip" data-mod="mais_sutil">Mais sutil</button>
+          <button type="button" class="chip" data-mod="mais_expressivo">Mais expressivo</button>
+          <button type="button" class="chip" data-mod="fundo_travado">Fundo travado</button>
+        </div>
+        <textarea class="ed-area" id="adj-text" rows="2" placeholder="Ex.: braço mais devagar, sem mexer as nuvens..."></textarea>
+        <div class="ed-actions">
+          <button class="ghost small" id="adj-cancel">Fechar</button>
+          <button class="btn-amber small" id="adj-submit">Refazer com ajuste</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer class="timeline" id="timeline">
+  <div class="tl-info">
+    <div class="tl-title" id="tl-summary">0 cenas prontas</div>
+    <div class="tl-sub" id="tl-queue">Fila livre</div>
+  </div>
+  <div class="tl-strip" id="tl-strip"></div>
+  <button class="ghost small" id="btn-juntar" disabled>Juntar cenas prontas</button>
+</footer>
+
+<!-- Modal: Nova Historia (Upload Pasta ou ZIP) -->
+<div class="modal-backdrop hidden" id="modal-upload">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Subir nova história</div>
+        <div class="modal-sub">Escolha a pasta pronta ou envie um .zip com as cenas numeradas e comandos</div>
+      </div>
+      <button class="x-close" id="up-close">×</button>
+    </div>
+    <div class="up-methods">
+      <button class="up-card" id="up-pick-folder">
+        <div class="up-ico">📁</div>
+        <div class="up-t">Escolher pasta do PC</div>
+        <div class="up-s">Seleciona uma pasta com cena-01.jpg... e cenas.json / LISTA.md</div>
+      </button>
+      <label class="up-card" id="up-drop-zone">
+        <input type="file" id="up-zip-input" accept=".zip" class="hidden">
+        <div class="up-ico">🗜️</div>
+        <div class="up-t">Enviar arquivo .ZIP</div>
+        <div class="up-s" id="up-zip-label">Clique ou arraste o .zip da história aqui</div>
+      </label>
+    </div>
+    <div class="up-selected hidden" id="up-selected"></div>
+    <div class="up-fields">
+      <div>
+        <label class="ed-label" for="up-titulo">Título (opcional)</label>
+        <input class="ed-input" id="up-titulo" placeholder="Ex.: O Bom Samaritano">
+      </div>
+      <div>
+        <label class="ed-label" for="up-ref">Referência (opcional)</label>
+        <input class="ed-input" id="up-ref" placeholder="Ex.: Lucas 10:25-37">
+      </div>
+      <div>
+        <label class="ed-label" for="up-estilo">Estilo</label>
+        <select class="ed-input" id="up-estilo"></select>
+      </div>
+      <div>
+        <label class="ed-label" for="up-receita">Receita</label>
+        <select class="ed-input" id="up-receita"></select>
+      </div>
+    </div>
+    <div class="up-err hidden" id="up-err"></div>
+    <div class="ed-actions">
+      <button class="ghost" id="up-cancel">Cancelar</button>
+      <button class="btn-amber" id="up-confirm" disabled>Importar história</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Historias Fechadas -->
+<div class="modal-backdrop hidden" id="modal-archived">
+  <div class="modal small-modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Histórias fechadas</div>
+        <div class="modal-sub">Nenhuma imagem ou vídeo foi apagado; clique para reabrir na biblioteca</div>
+      </div>
+      <button class="x-close" id="arch-close">×</button>
+    </div>
+    <div class="arch-list" id="arch-list"></div>
+  </div>
+</div>
+
+<!-- Modal de confirmacao -->
+<div class="modal-backdrop hidden" id="modal-confirm">
+  <div class="modal small-modal">
+    <div class="modal-title" id="conf-title">Confirmar</div>
+    <div class="modal-sub" id="conf-msg" style="margin-top:8px"></div>
+    <div class="ed-actions" style="margin-top:18px">
+      <button class="ghost" id="conf-no">Cancelar</button>
+      <button class="btn-danger" id="conf-yes">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script src="/static/app.js?v=6"></script>
+</body>
+</html>

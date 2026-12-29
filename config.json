@@ -1,0 +1,10 @@
+{
+  "comfy_dir": "E:\\ComfyUI_windows_portable",
+  "saida_dir": "C:\\Users\\nando\\Desktop\\Videos editados",
+  "dados_dir": "E:\\PapelVivo\\dados",
+  "biblioteca_dir": "E:\\PapelVivo\\dados\\biblioteca",
+  "modo_leve": true,
+  "vae_cpu": true,
+  "receita_padrao": "rapida",
+  "app_port": 8771
+}

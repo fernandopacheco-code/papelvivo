@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+run.log
+papelvivo.lock
+app-profile/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
