@@ -26,7 +26,7 @@ O PapelVivo aplica esse princípio ao desenho digital:
 
 ## Estado do projeto
 
-Em desenvolvimento ativo. O núcleo (roteiro, conferência, fila, estado) está pronto e testado. Um primeiro motor de poses por repintura com difusão foi construído, medido e rejeitado: ele preservava o fundo, mas não entregava o gesto e alterava o rosto. O diagnóstico e a troca para o motor geométrico de partes estão documentados em [docs/arquitetura-stop-motion.md](docs/arquitetura-stop-motion.md).
+Em desenvolvimento ativo. O núcleo (roteiro, conferência, fila, estado) está pronto e testado. Um primeiro motor de poses por repintura com difusão foi construído, medido e rejeitado: ele preservava o fundo, mas não entregava o gesto e alterava o rosto. O motor geométrico de partes, descrito no objetivo acima, está em implementação. O documento de arquitetura em `docs/` ainda descreve o plano original, incluindo o motor rejeitado, e será atualizado quando o motor novo passar na prova de pose. A árvore também guarda código do estúdio anterior, baseado em modelos de vídeo, mantido como referência.
 
 ## Estrutura
 

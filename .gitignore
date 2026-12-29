@@ -3,6 +3,7 @@ __pycache__/
 run.log
 papelvivo.lock
 app-profile/
+config.json
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
